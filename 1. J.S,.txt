@@ -1,0 +1,25 @@
+Documento.addEventListener("DOMContentLoaded", () => {
+    const logingForm = document.getElementById("login-form");
+    const messgeBox = document.getElementById("message");
+
+    logingForm.addEventListener("submit", (e) => {
+        e.preventDefault(); // Evita la recarga del formulario
+
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+
+        // Validación basica Tienda de Accesorios
+        if (email.trim() === "" || !password.trim() === "") {
+            messgeBox.style.color = "red";
+            messgeBox.textContent = "Por favor complete todos los campos.";
+            return;
+        }
+
+        //simulacion de respuesta de exitosa
+        messgeBox.style.color = "blue";
+        messgeBox.textContent = `¡Bienvenido al sistema, ${email}! validacion front-end correcta.`;
+        
+        //limpiar campos
+        logingForm.reset();
+    });
+    }); 

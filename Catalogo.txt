@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Productos</title>
+</head>
+<body>
+    <h1>¡Bienvenido para que conozca nuestro catalogo!</h1>
+    <p>Esta es la sección principal después de ingresar.</p>
+    <a href="Index.html">Volver al login</a>
+</body>
+</html>

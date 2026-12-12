@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+    <html lang="es">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Tienda de Accesorios</title>
+            <link rel="stylesheet" href="css/styles.css">      
+        </head>
+        <body>
+
+            <!-- Encabezado / Navegacion -->
+            <header class="main-header">
+                <div class="logo-container">
+                    <main>
+                    <img src="1.jpeg" alt="Caps Shop 5G" width="50px" height="50px">    
+                    <span class="logo-text">CapsShop 5<span style="font-size: 50%; color: red;">G</span></span>
+                    <section>               
+                </div>
+                     <nav class="nav-bar">
+                     <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#productos">Productos</a></li>
+                        <li><a href="#clientes">Clientes</a></li>
+                        <li><a href="#servicios">Servicios</a></li>
+                        <li><a href="#accesorios">Accesorios</a></li>
+                        <li><a href="#tiendas">Tiendas</a></li>    
+                        <li><a href="#facturacion">Facturación</a></li>    
+                        <li><a href="#bodega">Bodega</a></li>  
+                        <li><a href="#P.Q.R.S.">P.Q.R.S.</a></li>    
+                                                                  
+                    </ul>
+                </nav>
+            </header>
+
+            <!-- Contenido principal -->
+             <main class="container"> 
+                <section class="card">
+                    <h2 style="font-size: 24px; margin-bottom: 10px; color: #000; font-weight: bold;">
+  Acceso a CapsShop 5<span style="font-size: 50%; color: red;">G</span>
+</h2>
+
+<p style="font-size: 14px; color: #666; margin-bottom: 15px;">
+  por favor ingrese sus datos para continuar.
+</p>
+                   
+                    
+                    
+                    <form id="loginform" class ="form-group" >
+                    <div class="input-fielfd">
+                        <label for="email">correo electrónico:</label>
+                        <input type="email" id="email" name="email" placeholder="usuario@capsshop5g.com.co">
+                    </div>
+
+                    <div class="input-field">
+                        <label for="password">Contraseña:</label>
+                        <input type="password" id="password" name="password" placeholder="**********">
+                    </div>
+
+                    <button type="submit" class="btn-primary">Ingresar</button>
+                </form>
+                <div id="message" class="message-box"></div>
+            </section>
+        </main>
+
+            <!-- Pie de pagina -->
+             <footer style="position: absolute; bottom: 15px; left: 0; right: 0; text-align: center;">
+  © 2026 Caps Shop 5<span style="font-size: 50%; color: red;">G</span>. Todos los derechos reservados.
+</footer>
+
+             <script src="js/main.js"></script>
+            <body>
+            <html>

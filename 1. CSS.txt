@@ -1,0 +1,155 @@
+/* variables de estilo */
+:root {
+  --primary-color: #3498db; /* Azul Caps Shop 5G */
+  --dark-color: #111112;
+  --bg-color:#f8f4f9;
+  --white: #f4eeee;
+  --margin-right: auto;
+    }
+
+.logo-container {
+    display: flex;         /* Alinea el logo y el texto en línea horizontal */
+    align-items: center;   /* Centra verticalmente el texto respecto al logo */
+    gap: 10px;             /* Define la separación de espacio entre el logo y el texto */
+}
+
+.logo-img {
+    height: 40px;          /* Ajusta la altura según necesites */
+    width: auto;
+}
+
+
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: var(--bg-color);
+  display: flex;
+  flex-direction: column;
+  min-height: 75vh;
+  margin-right: auto;
+  }
+
+/* header & Nav */
+.main-header {
+  background-color: var(--dark-color);
+  color: var(--white);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+    }
+
+.nav-bar ul {
+  display: flex;
+  list-style: none;
+  gap: 15px;
+  margin-left: auto;
+  }
+
+.nav-bar a {
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 100;
+  margin-left: auto;
+  }
+
+/* layout */
+.container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items:center;
+  padding: 1rem 2rem 3rem;
+    }
+
+.card {
+  background: var(--white);
+  padding: 2.5rem;
+  border-radius: 1px;
+  box-shadow: 0 4px 12px rgba(41, 232, 76, 0.1);
+  width: 50%;
+  max-width: 500px;
+    }
+
+.card h2 {
+  color: var(--dark-color);
+  margin-bottom: 1.5rem;
+  margin-left: auto;
+  }
+
+/* Formularios */
+.form-group {
+  margin-bottom: 2.5rem;
+  margin-left: auto;
+  }
+
+.input-field {
+  margin-bottom: 2.5rem;
+  margin-left: auto;
+  }
+
+.input-field label {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+  color: #06f73e;
+  margin-left: auto;
+  }
+
+.input-field input {
+  width: 100%;
+  padding: 0.3rem;
+  border: 1px solid #3296d5;
+  border-radius: 8px;
+  font-size: 1.5rem;
+  margin-left: auto;
+  }
+
+.btn-primary {
+  width: 100%;
+  padding: 0.3rem;
+  background-color: var(--primary-color);
+  color: var(--white);
+  border: none;
+  border-radius: 4px;
+  font-size: 1.25rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  margin-left: auto;
+  }
+
+.btn-primary:hover {
+  background-color: #13df39;
+  margin-left: auto;
+  }
+
+/* Mensajes */
+.message-box {
+  margin-top: 1rem 2rem;
+  font-size: 5.5rem;
+  text-align: center;
+  margin-left: auto;
+  }
+
+/* Responsive */
+        @media (max-width: 300px) {
+        .main-header {
+        flex-direction: column-reverse;
+        gap: 100px;
+        justify-content: flex-end;
+        margin-left: auto;
+        }
+
+.main footer {
+  background-color: var(--dark-color);
+  color: var(--white);
+  text-align: center;
+  padding: 1rem;
+  justify-content: flex-end;
+}

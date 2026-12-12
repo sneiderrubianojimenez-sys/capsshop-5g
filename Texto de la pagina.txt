@@ -1,0 +1,23 @@
+doctype <html>
+    <html lang="es">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Modulo Front - end</title>
+            <link rel="stylesheet" href="styles.css">      
+        </head>
+        <body>
+            encabezado navegacion
+            <header class="main-header">
+                <div class="logo">
+                    <h2>Caps Shop 5G</h2>
+                </div>
+                <nav class="main-bar">
+                    <ul>
+                        <li><a href="inicio">Inicio</a></li>
+                        <li><a href="servicios">Servicios</a></li>
+                        <li><a href="portafolio">Portafolio</a></li>
+                        <li><a href="contacto">Contacto</a></li>
+                    </ul>
+                </nav>
+            </header>
