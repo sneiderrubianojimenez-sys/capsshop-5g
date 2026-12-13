@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administración - CapsShop 5G</title>
+    <!-- Vincula aquí tus estilos principales si los tienes en un archivo externo -->
+    <style>
+        /* Estilos alineados con la estética de tu app */
+        body {
+            background-color: #1b3022; /* Fondo verde oscuro de la app */
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #ffffff;
+        }
+        .navbar {
+            background-color: #0b130c;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .main-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+        .panel-amarillo {
+            background-color: #f1b82d; /* Color amarillo de tus contenedores */
+            color: #000000;
+            border-radius: 12px;
+            padding: 30px;
+            width: 100%;
+            max-width: 900px;
+            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+        h2 { margin-top: 0; font-size: 24px; }
+        p.subtitle { color: #333; font-size: 14px; margin-bottom: 20px; }
+        
+        /* Tablas */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        th {
+            background-color: #000000;
+            color: #ffffff;
+            padding: 12px;
+            font-size: 14px;
+        }
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            font-size: 14px;
+            text-align: center;
+        }
+        
+        /* Badges de Estado */
+        .badge {
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+            display: inline-block;
+        }
+        .badge-activo { background-color: #28a745; }
+        .badge-suspendido { background-color: #dc3545; }
+
+        /* Botones */
+        .btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 12px;
+        }
+        .btn-suspender { background-color: #ffc107; color: #000; }
+        .btn-activar { background-color: #17a2b8; color: #fff; }
+        .btn-accion-principal {
+            background-color: #000000;
+            color: #ffffff;
+            padding: 10px 20px;
+            margin-top: 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-accion-principal:hover { background-color: #222; }
+
+        /* Vista de error */
+        .panel-error {
+            background-color: #ffffff;
+            color: #dc3545;
+            padding: 40px;
+            border-radius: 8px;
+            text-align: center;
+            max-width: 500px;
+            margin: 100px auto;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CONTROL DE ACCESO MEDIANTE CAPAS (VISTA) -->
+    <div id="vistaAdmin" style="display: none;">
+        <div class="navbar">
+            <span style="font-weight: bold;">CapsShop 5G <span style="color: #f1b82d;">★</span></span>
+        </div>
+
+        <div class="main-container">
+            <div class="panel-amarillo">
+                <h2>Panel de Administración de Perfiles</h2>
+                <p class="subtitle">Gestión global de estados y accesos del sistema</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre Completo</th>
+                            <th>Correo Electrónico</th>
+                            <th>Perfil / Rol</th>
+                            <th>Estado</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaUsuarios">
+                        <!-- Insertado dinámicamente por JS -->
+                    </tbody>
+                </table>
+
+                <a href="clientes.html" class="btn-accion-principal">← Volver al Directorio</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mensaje si un usuario no autorizado intenta entrar -->
+    <div id="vistaDenegado" style="display: none;">
+        <div class="panel-error">
+            <h2>⚠️ Acceso Restringido</h2>
+            <p>No tienes los permisos de Administrador requeridos para visualizar este módulo.</p>
+            <br>
+            <a href="clientes.html" style="color: #007bff;">Regresar a una zona segura</a>
+        </div>
+    </div>
+
+    <script>
+        // 1. Simulación de protección de ruta por rol
+        // Para pruebas, puedes escribir en la consola del navegador: localStorage.setItem('userRole', 'Admin');
+        const userRole = localStorage.getItem('userRole') || 'Admin'; // Cambiar por validación real de tu login
+
+        if (userRole === 'Admin') {
+            document.getElementById('vistaAdmin').style.display = 'block';
+            inicializarTabla();
+        } else {
+            document.getElementById('vistaDenegado').style.display = 'block';
+        }
+
+        // 2. Base de datos temporal de los perfiles del sistema
+        let usuarios = [
+            { id: 'ADM-001', nombre: 'Carlos Andrés Gómez', correo: 'cliente@capsshop5g.com.co', perfil: 'Administrador', estado: 'Activo' },
+            { id: 'VEN-002', nombre: 'Urban Style Distribuciones', correo: 'compras@urbanstyle.co', perfil: 'Vendedor', estado: 'Activo' },
+            { id: 'BOD-003', nombre: 'Laura Valentina Ríos', correo: 'laura.rios@correo.com', perfil: 'Bodega', estado: 'Suspendido' }
+        ];
+
+        // 3. Renderizar filas en la tabla
+        function inicializarTabla() {
+            const tbody = document.getElementById('tablaUsuarios');
+            tbody.innerHTML = '';
+
+            usuarios.forEach(user => {
+                const tr = document.createElement('tr');
+                
+                // Determinar el estilo del badge de estado
+                const claseBadge = user.estado === 'Activo' ? 'badge-activo' : 'badge-suspendido';
+                
+                // Determinar el botón de acción según el estado actual
+                const botonAccion = user.estado === 'Activo' 
+                    ? `<button class="btn btn-suspender" onclick="cambiarEstado('${user.id}', 'Suspendido')">Suspender</button>`
+                    : `<button class="btn btn-activar" onclick="cambiarEstado('${user.id}', 'Activo')">Activar</button>`;
+
+                tr.innerHTML = `
+                    <td><b>${user.id}</b></td>
+                    <td>${user.nombre}</td>
+                    <td>${user.correo}</td>
+                    <td>${user.perfil}</td>
+                    <td><span class="badge ${claseBadge}">${user.estado}</span></td>
+                    <td>${botonAccion}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // 4. Cambiar estado del usuario dinámicamente
+        function cambiarEstado(id, nuevoEstado) {
+            const usuario = usuarios.find(u => u.id === id);
+            if (usuario) {
+                usuario.estado = nuevoEstado;
+                inicializarTabla(); // Refrescar vista
+            }
+        }
+    </script>
+</body>
+</html>
