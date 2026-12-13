@@ -2,11 +2,120 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Productos</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo - CapsShop 5G</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #2e7d32; color: #ffffff; display: flex; flex-direction: column; min-height: 100vh; }
+        header { background-color: #0b0c10; color: #fff; padding: 12px 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        .logo-container { display: flex; align-items: center; gap: 12px; }
+        .logo-img { height: 40px; width: auto; border-radius: 4px; object-fit: contain; }
+        .brand-name { font-size: 16px; font-weight: 700; color: #ffffff; }
+        .g-roja { color: #e53935; font-size: 0.5em; }
+        nav ul { list-style: none; display: flex; gap: 18px; flex-wrap: wrap; }
+        nav a { color: #e0e0e0; text-decoration: none; font-size: 13.5px; transition: color 0.3s; }
+        nav a:hover, nav a.active { color: #4caf50; font-weight: bold; }
+        main { flex: 1; display: flex; justify-content: center; align-items: center; padding: 35px 20px; }
+        .card { background-color: #d4a017; width: 100%; max-width: 920px; padding: 35px 40px; border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,0.25); text-align: center; }
+        .card h1 { font-size: 26px; margin-bottom: 6px; }
+        .card p.subtitle { font-size: 14px; color: #e3f2fd; margin-bottom: 28px; }
+        .grid-productos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .producto { background: #ffffff; color: #1f2937; padding: 20px; border-radius: 8px; text-align: center; box-shadow: 0 3px 8px rgba(0,0,0,0.15); }
+        .producto .icono { font-size: 40px; margin-bottom: 10px; }
+        .producto h3 { font-size: 16px; color: #1565c0; margin-bottom: 6px; }
+        .producto p { font-size: 13px; color: #555; margin-bottom: 10px; }
+        .precio { font-size: 16px; font-weight: 700; color: #2e7d32; margin-bottom: 12px; display: block; }
+        .btn-accion { background: #0b0c10; color: #fff; border: none; padding: 8px 16px; border-radius: 5px; font-size: 13px; cursor: pointer; font-weight: 600; }
+        .btn-accion:hover { background: #2e7d32; }
+        .btn-volver { display: inline-block; background: #0b0c10; color: #fff; text-decoration: none; padding: 11px 24px; border-radius: 6px; font-size: 13.5px; font-weight: 600; }
+        .btn-volver:hover { background: #1b5e20; }
+        footer { background-color: #0b0c10; color: #ccc; text-align: center; padding: 14px; font-size: 12px; }
+    </style>
 </head>
 <body>
-    <h1>¡Bienvenido para que conozca nuestro catalogo!</h1>
-    <p>Esta es la sección principal después de ingresar.</p>
-    <a href="Index.html">Volver al login</a>
+    <header>
+        <div class="logo-container">
+            <img src="logo.png" alt="Logo CapsShop 5G" class="logo-img">
+            <div class="brand-name">CapsShop 5<span class="g-roja">G</span></div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="catalogo.html" class="active">Catálogo</a></li>
+                <li><a href="clientes.html">Clientes</a></li>
+                <li><a href="servicios.html">Servicios</a></li>
+                <li><a href="accesorios.html">Accesorios</a></li>
+                <li><a href="tiendas.html">Tiendas</a></li>
+                <li><a href="facturacion.html">Facturación</a></li>
+                <li><a href="bodega.html">Bodega</a></li>
+                <li><a href="pqrs.html">P.Q.R.S.</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="card">
+            <h1>Catálogo Exclusivo CapsShop 5<span class="g-roja">G</span></h1>
+            <p class="subtitle">Explora nuestra colección oficial de gorras urbanas, deportivas y ediciones limitadas.</p>
+            <div class="grid-productos">
+                <div class="producto">
+                    <div class="icono">🧢</div>
+                    <h3>Snapback Classic 5G</h3>
+                    <p>Visera plana, broche ajustable y bordado frontal en alto relieve.</p>
+                    <span class="precio">$85.000 COP</span>
+                    <button class="btn-accion" onclick="alert('Snapback Classic 5G agregada al pedido')">Agregar al pedido</button>
+                </div>
+                <div class="producto">
+                    <div class="icono">🧢</div>
+                    <h3>Trucker Mesh Pro</h3>
+                    <p>Malla trasera transpirable ideal para clima cálido y uso diario.</p>
+                    <span class="precio">$75.000 COP</span>
+                    <button class="btn-accion" onclick="alert('Trucker Mesh Pro agregada al pedido')">Agregar al pedido</button>
+                </div>
+                <div class="producto">
+                    <div class="icono">🧢</div>
+                    <h3>Dad Hat Vintage</h3>
+                    <p>Algodón lavado 100%, visera curva y ajuste metálico posterior.</p>
+                    <span class="precio">$70.000 COP</span>
+                    <button class="btn-accion" onclick="alert('Dad Hat Vintage agregada al pedido')">Agregar al pedido</button>
+                </div>
+            </div>
+            <a href="index.html" class="btn-volver">&larr; Volver al Inicio</a>
+        </div>
+    </main>
+
+    <footer>&copy; 2026 CapsShop 5<span class="g-roja">G</span>. Todos los derechos reservados.</footer>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const sesion = JSON.parse(sessionStorage.getItem('sesionCapsShop'));
+        const perfil = sesion ? sesion.perfil : null;
+
+        // Seleccionar los enlaces restringidos en el menú superior
+        const linkClientes = document.querySelector('nav a[href="clientes.html"]');
+        const linkFacturacion = document.querySelector('nav a[href="facturacion.html"]');
+        const linkBodega = document.querySelector('nav a[href="bodega.html"]');
+
+        // Si es Cliente o no ha iniciado sesión, ocultar las 3 pestañas
+        if (!perfil || perfil === 'cliente') {
+            if (linkClientes) linkClientes.parentElement.style.display = 'none';
+            if (linkFacturacion) linkFacturacion.parentElement.style.display = 'none';
+            if (linkBodega) linkBodega.parentElement.style.display = 'none';
+        } 
+        // Si es Vendedor: ve Facturación, pero se ocultan Clientes y Bodega
+        else if (perfil === 'vendedor') {
+            if (linkClientes) linkClientes.parentElement.style.display = 'none';
+            if (linkBodega) linkBodega.parentElement.style.display = 'none';
+        } 
+        // Si es Bodega: ve Bodega, pero se ocultan Clientes y Facturación
+        else if (perfil === 'bodega') {
+            if (linkClientes) linkClientes.parentElement.style.display = 'none';
+            if (linkFacturacion) linkFacturacion.parentElement.style.display = 'none';
+        }
+        // Si es Administrador: ve todas las pestañas completas
+    });
+</script>
+
 </body>
 </html>
