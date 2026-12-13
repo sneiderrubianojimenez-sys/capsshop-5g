@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - CapsShop 5G</title>
+    <link rel="icon" type="image/png" href="1.jpeg">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #2e7d32; color: #ffffff; display: flex; flex-direction: column; min-height: 100vh; }
+        header { background-color: #0b0c10; color: #fff; padding: 12px 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        .logo-container { display: flex; align-items: center; gap: 12px; }
+        .logo-img { height: 40px; width: auto; border-radius: 4px; object-fit: contain; }
+        .brand-name { font-size: 16px; font-weight: 700; color: #ffffff; }
+        .g-roja { color: #e53935 !important; font-size: 0.5em !important; font-weight: 800; text-shadow: none !important; }
+        .card h1 .g-roja { color: #b71c1c !important; font-size: 0.5em !important; font-weight: 900; text-shadow: none !important; }
+        nav ul { list-style: none; display: flex; gap: 18px; flex-wrap: wrap; }
+        nav a { color: #e0e0e0; text-decoration: none; font-size: 13.5px; transition: color 0.3s; }
+        nav a:hover { color: #4caf50; font-weight: bold; }
+        main { flex: 1; display: flex; justify-content: center; align-items: center; padding: 35px 20px; }
+        .card { background-color: #d4a017; width: 100%; max-width: 480px; padding: 32px 35px; border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,0.25); text-align: center; }
+        .card h1 { font-size: 24px; margin-bottom: 6px; text-shadow: 0 1px 2px rgba(0,0,0,0.2); }
+        .card p.subtitle { font-size: 13.5px; color: #fff8e1; margin-bottom: 22px; }
+        .form-box { text-align: left; display: flex; flex-direction: column; gap: 14px; margin-bottom: 22px; }
+        label { font-size: 13px; font-weight: 600; display: block; margin-bottom: 5px; }
+        input, select { width: 100%; padding: 10px; border-radius: 5px; border: none; font-size: 13.5px; color: #1f2937; outline: none; }
+        
+        /* Estilo destacado para el campo de autorización */
+        .auth-box { background-color: rgba(11, 12, 16, 0.25); padding: 12px; border-radius: 6px; border-left: 4px solid #b71c1c; }
+        .auth-box label { color: #fff8e1; }
+
+        .btn-registrar { background: #0b0c10; color: #fff; border: none; padding: 11px; border-radius: 5px; font-size: 14px; font-weight: 600; cursor: pointer; transition: background 0.3s; }
+        .btn-registrar:hover { background: #1b5e20; }
+        #okReg { display: none; background: #e8f5e9; color: #1b5e20; padding: 10px; border-radius: 5px; font-size: 13px; text-align: center; font-weight: 700; }
+        #errReg { display: none; background: #ffebee; color: #b71c1c; padding: 10px; border-radius: 5px; font-size: 13px; text-align: center; font-weight: 700; }
+        .btn-volver { display: inline-block; background: #0b0c10; color: #fff; text-decoration: none; padding: 10px 22px; border-radius: 6px; font-size: 13px; font-weight: 600; }
+        .btn-volver:hover { background: #1b5e20; }
+        footer { background-color: #0b0c10; color: #ccc; text-align: center; padding: 14px; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <img src="1.jpeg" alt="Logo CapsShop 5G" class="logo-img">
+            <div class="brand-name">CapsShop 5<span class="g-roja">G</span></div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="catalogo.html">Catálogo</a></li>
+                <li><a href="clientes.html">Clientes</a></li>
+                <li><a href="servicios.html">Servicios</a></li>
+                <li><a href="accesorios.html">Accesorios</a></li>
+                <li><a href="tiendas.html">Tiendas</a></li>
+                <li><a href="facturacion.html">Facturación</a></li>
+                <li><a href="bodega.html">Bodega</a></li>
+                <li><a href="pqrs.html">P.Q.R.S.</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <div class="card">
+            <h1>Registro en CapsShop 5<span class="g-roja">G</span></h1>
+            <p class="subtitle">Registra un nuevo administrador, cliente o miembro del equipo.</p>
+            <form id="formReg" class="form-box" onsubmit="crearCuenta(event)">
+                <div>
+                    <label for="regPerfil">Tipo de Perfil:</label>
+                    <select id="regPerfil" onchange="verificarPerfil()" required>
+                        <option value="cliente">Cliente (Comprador)</option>
+                        <option value="admin">Administrador</option>
+                        <option value="vendedor">Vendedor</option>
+                        <option value="bodega">Bodega</option>
+                    </select>
+                </div>
+
+                <!-- Campo oculto por defecto que solo aparece al elegir Administrador -->
+                <div id="campoCodigoAdmin" class="auth-box" style="display: none;">
+                    <label for="codigoAuth">🔒 Código de Autorización de Administrador:</label>
+                    <input type="password" id="codigoAuth" placeholder="Ingresa la clave maestra">
+                </div>
+
+                <div>
+                    <label for="regNombre">Nombre Completo:</label>
+                    <input type="text" id="regNombre" required placeholder="Ej. Sneider Rubiano">
+                </div>
+                <div>
+                    <label for="regCorreo">Correo Electrónico:</label>
+                    <input type="email" id="regCorreo" required placeholder="usuario@capsshop5g.com.co">
+                </div>
+                <div>
+                    <label for="regClave">Contraseña:</label>
+                    <input type="password" id="regClave" required placeholder="Crea una contraseña segura">
+                </div>
+                <button type="submit" class="btn-registrar">Registrar Usuario</button>
+                <div id="errReg">❌ Código de autorización incorrecto. No tienes permiso para crear un Administrador.</div>
+                <div id="okReg">✅ ¡Usuario registrado con éxito! Ya puedes volver al inicio para ingresar.</div>
+            </form>
+            <a href="index.html" class="btn-volver">&larr; Volver al Inicio</a>
+        </div>
+    </main>
+    <footer>&copy; 2026 CapsShop 5<span class="g-roja">G</span>. Todos los derechos reservados.</footer>
+
+    <script>
+        // Cambia esta clave si deseas usar otro código secreto
+        const CODIGO_SECRETO_ADMIN = "CAPSSHOP2026";
+
+        function verificarPerfil() {
+            const perfil = document.getElementById('regPerfil').value;
+            const cajaCodigo = document.getElementById('campoCodigoAdmin');
+            const inputCodigo = document.getElementById('codigoAuth');
+
+            if (perfil === 'admin') {
+                cajaCodigo.style.display = 'block';
+                inputCodigo.required = true;
+            } else {
+                cajaCodigo.style.display = 'none';
+                inputCodigo.required = false;
+                inputCodigo.value = '';
+            }
+        }
+
+        function crearCuenta(e) {
+            e.preventDefault();
+            const perfil = document.getElementById('regPerfil').value;
+            const nombre = document.getElementById('regNombre').value.trim();
+            const correo = document.getElementById('regCorreo').value.trim().toLowerCase();
+            const clave = document.getElementById('regClave').value;
+            const codigoIngresado = document.getElementById('codigoAuth').value.trim();
+
+            const msgError = document.getElementById('errReg');
+            const msgOk = document.getElementById('okReg');
+
+            msgError.style.display = 'none';
+            msgOk.style.display = 'none';
+
+            // Validar código de autorización si eligió Administrador
+            if (perfil === 'admin' && codigoIngresado !== CODIGO_SECRETO_ADMIN) {
+                msgError.style.display = 'block';
+                return;
+            }
+
+            const destinos = {
+                admin: 'clientes.html',
+                cliente: 'catalogo.html',
+                vendedor: 'facturacion.html',
+                bodega: 'bodega.html'
+            };
+
+            let usuariosGuardados = JSON.parse(localStorage.getItem('usuariosCapsShop')) || [];
+            usuariosGuardados.push({
+                perfil: perfil,
+                nombre: nombre,
+                user: correo,
+                pass: clave,
+                destino: destinos[perfil]
+            });
+
+            localStorage.setItem('usuariosCapsShop', JSON.stringify(usuariosGuardados));
+
+            msgOk.style.display = 'block';
+            document.getElementById('formReg').reset();
+            verificarPerfil();
+        }
+    </script>
+</body>
+</html>
